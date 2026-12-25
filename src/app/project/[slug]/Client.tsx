@@ -58,6 +58,11 @@ const ClientProjectPage: React.FunctionComponent<IClientProjectPageProps> = ({pr
     if (!project) return <p>{t('projectNotFound')}</p>;
     
     const galleryDivided = dividirArray(project.gallery);
+    const startDate = project.date?.start?.trim();
+    const endDate = project.date?.end?.trim();
+    const date = startDate && endDate
+        ? startDate === endDate ? startDate : `${startDate} - ${endDate}`
+        : startDate || endDate;
     
     return (
         <div className={`${styles.project} ${isExpanded ? styles.isExpanded : ''}`}>
@@ -79,6 +84,9 @@ const ClientProjectPage: React.FunctionComponent<IClientProjectPageProps> = ({pr
                     </div>
                     <Tratteggio direction='horizontal' />
                     <div className={styles.data}>
+
+                        {date && <div>{date}</div>}
+
                         <div className={styles.location}>
                             {project.location}
                         </div>
